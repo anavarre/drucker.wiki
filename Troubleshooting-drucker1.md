@@ -1,0 +1,49 @@
+# Troubleshooting docker
+
+If you're getting the `Cannot connect to the Docker daemon. Is the docker daemon running on this host?` error, it means the docker service isn't started. On Linux, you can check the status by running
+
+```
+$ systemctl status docker | grep Active
+   Active: inactive (dead) since sam. 2016-05-28 10:16:21 CEST; 2min 40s ago
+```
+
+If the service is indeed inactive (dead), then run:
+
+```
+$ systemctl start docker && systemctl status docker | grep Active
+   Active: active (running) since sam. 2016-05-28 10:20:03 CEST; 29ms ago
+```
+
+# Troubleshooting images and containers
+
+## My containers are stopped?
+
+You can confirm by typing `docker ps -a`. In a typical scenario you should have the following running containers:
+
+* `drucker_reverse_proxy`
+* `drucker_web`
+* `drucker_web2`
+
+If any or all are stopped, just run `drucker` again. It will check if (and which) containers are stopped and will start it/them if needed. Orchestration will then be run as usual.
+
+## My containers have been deleted?
+
+You can confirm by typing `docker ps -a`. In a typical scenario you should have the following running containers:
+
+* `drucker_reverse_proxy`
+* `drucker_web`
+* `drucker_web2`
+
+If any or all have been deleted, just run `drucker` again. It will check if (and which) containers need to be spun up again and will start operations. Orchestration will then be run as usual.
+
+## One/all of my images has/have been deleted?
+
+You can confirm by typing `docker images`. In a typical scenario you should have the following existing images:
+
+* `drucker:init`
+* `drucker:base`
+* `drucker:reverse_proxy`
+* `drucker:web`
+* `drucker:web2`
+
+If any or all have been deleted, just run `drucker` again. It will check if (and which) images need to be built again and will start operations. Orchestration will then be run as usual and containers created as a result, if needed.
