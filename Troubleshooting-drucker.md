@@ -22,7 +22,6 @@ You can confirm by typing `docker ps -a`. In a typical scenario you should have 
 
 * `drucker_reverse_proxy`
 * `drucker_web`
-* `drucker_web2`
 
 If any or all are stopped, just run `drucker` again. It will check if (and which) containers are stopped and will start it/them if needed. Orchestration will then be run as usual.
 
@@ -32,7 +31,6 @@ You can confirm by typing `docker ps -a`. In a typical scenario you should have 
 
 * `drucker_reverse_proxy`
 * `drucker_web`
-* `drucker_web2`
 
 If any or all have been deleted, just run `drucker` again. It will check if (and which) containers need to be spun up again and will start operations. Orchestration will then be run as usual.
 
@@ -40,10 +38,8 @@ If any or all have been deleted, just run `drucker` again. It will check if (and
 
 You can confirm by typing `docker images`. In a typical scenario you should have the following existing images:
 
-* `drucker:init`
 * `drucker:base`
 * `drucker:reverse_proxy`
 * `drucker:web`
-* `drucker:web2`
 
 If any or all have been deleted, just run `drucker` again. It will check if (and which) images need to be built again and will start operations. Orchestration will then be run as usual and containers created as a result, if needed.
