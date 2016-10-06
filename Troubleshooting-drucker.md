@@ -1,6 +1,8 @@
 # Troubleshooting docker
 
-If you're getting the `Cannot connect to the Docker daemon. Is the docker daemon running on this host?` error, it means the docker service isn't started. On Linux, you can check the status by running
+## Cannot connect to the Docker daemon. Is the docker daemon running on this host?
+
+This error means the docker service isn't started. On Linux, you can check the status by running
 
 ```
 $ systemctl status docker | grep Active
@@ -14,14 +16,16 @@ $ systemctl start docker && systemctl status docker | grep Active
    Active: active (running) since sam. 2016-05-28 10:20:03 CEST; 29ms ago
 ```
 
-If you're getting the `unable to find user drucker: no matching entries in passwd file` error, it's likely you have an issue with your Docker daemon. Restart it:
+## unable to find user drucker: no matching entries in passwd file
+
+Getting this error means it's likely you have an issue with your Docker daemon. Just restart it:
 
 ```
 $ systemctl start docker && systemctl status docker | grep Active
    Active: active (running) since sam. 2016-05-28 10:20:03 CEST; 29ms ago
 ```
 
-Next, simply run `drucker` again.
+Next, run `drucker` to start your containers and run orchestration again.
 
 
 # Troubleshooting images and containers
