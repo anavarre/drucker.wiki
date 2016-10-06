@@ -14,6 +14,16 @@ $ systemctl start docker && systemctl status docker | grep Active
    Active: active (running) since sam. 2016-05-28 10:20:03 CEST; 29ms ago
 ```
 
+If you're getting the `unable to find user drucker: no matching entries in passwd file` error, it's likely you have an issue with your Docker daemon. Restart it:
+
+```
+$ systemctl start docker && systemctl status docker | grep Active
+   Active: active (running) since sam. 2016-05-28 10:20:03 CEST; 29ms ago
+```
+
+Next, simply run `drucker` again.
+
+
 # Troubleshooting images and containers
 
 ## My containers are stopped?
