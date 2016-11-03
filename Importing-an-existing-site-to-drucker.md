@@ -12,7 +12,7 @@ This means `[sitename]` is an arbitrary string and `drucker` will try to import 
 
 ```
 /var/www/html/import
-|--> mysite.sql.gz (your database dump)
+|--> mysite.sql[.gz] (your database dump)
 |--> mysite (your codebase and files)         
 ```
 
@@ -26,7 +26,7 @@ $ drucker --import mysite
 
 ## Add your database
 
-Currently, `drucker` only supports importing database files with the `.sql.gz` extension. To make sure it'll be importable, rename your database dump with the form `[sitename].sql.gz`. Then, place it under `/var/www/html/import` (or the path to your local sites directory)
+To make sure your database is going to be importable, rename your database dump with the form `[sitename].sql[.gz]`. Then, place it under `/var/www/html/import` (or the path to your local sites directory)
 
 ## Add your codebase and files
 
