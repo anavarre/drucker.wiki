@@ -1,3 +1,3 @@
 ## Welcome to the `drucker` wiki!
 
-You'll find out how to [import an existing site](https://github.com/anavarre/drucker/wiki/Importing-an-existing-site-to-drucker) or how to [troubleshoot `drucker`](https://github.com/anavarre/drucker/wiki/Troubleshooting-drucker).
+In this wiki you'll find how-tos and procedures to get the most out of `drucker`. Feel free to contribute or ask support in the issue queue.
