@@ -40,3 +40,21 @@ http://drucker.local/sites/simpletest/browser_output/Drupal_Tests_toolbar_Functi
 ## CLI output is fine, but what about HTML output?
 
 Did you notice the `HTML output was generated` section in the test run above? We've configured `core/phpunit.xml` such as each test run generates convenient HTML output for you to have HTML files to explore when writing tests.
+
+## Troubleshooting test runs
+
+### failed to open stream: Permission denied
+
+If you come accross the `failed to open stream: Permission denied` error, this means you either need to empty your `sites/simpletest/browser_output` directory completely, or delete the file that is being returned in the error message (recommended). It's usually a `.counter` file.
+
+Removing all files under `sites/simpletest/browser_output`
+
+```
+$ sudo rm -Rf /var/www/html/drucker/sites/simpletest/browser_output/*
+```
+
+Removing only the file causing the access denied error, e.g.
+
+```
+$ sudo rm /var/www/html/drucker/sites/simpletest/browser_output/Drupal_Tests_toolbar_FunctionalJavascript_ToolbarIntegrationTest.counter 
+```
