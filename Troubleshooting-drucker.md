@@ -1,4 +1,4 @@
-# Troubleshooting docker
+# Understanding error messages
 
 ## Cannot connect to the Docker daemon. Is the docker daemon running on this host?
 
@@ -27,6 +27,12 @@ $ systemctl start docker && systemctl status docker | grep Active
 
 Next, run `drucker` to start your containers and run orchestration again.
 
+Alternatively, if that didn't help, you might have to restart the container you're trying to log in to. E.g.
+
+```
+$ docker restart drucker_web
+drucker_web
+```
 
 # Troubleshooting images and containers
 
