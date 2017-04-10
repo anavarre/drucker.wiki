@@ -36,17 +36,18 @@ drucker_web
 
 # Troubleshooting images and containers
 
-## My containers are stopped?
+## My containers are stopped
 
 You can confirm by typing `docker ps -a`. In a typical scenario you should have the following running containers:
 
 * `drucker_reverse_proxy`
 * `drucker_web`
 * `drucker_db`
+* `drucker_search`
 
 If any or all are stopped, just run `drucker` again. It will check if (and which) containers are stopped and will start it/them if needed. Orchestration will then be run as usual.
 
-## My containers have been deleted?
+## My containers have been deleted
 
 You can confirm by typing `docker ps -a`. In a typical scenario you should have the following running containers:
 
@@ -56,7 +57,7 @@ You can confirm by typing `docker ps -a`. In a typical scenario you should have 
 
 If any or all have been deleted, just run `drucker` again. It will check if (and which) containers need to be spun up again and will start operations. Orchestration will then be run as usual.
 
-## One/all of my images has/have been deleted?
+## One/all of my images has/have been deleted
 
 You can confirm by typing `docker images`. In a typical scenario you should have the following existing images:
 
@@ -64,5 +65,6 @@ You can confirm by typing `docker images`. In a typical scenario you should have
 * `drucker:reverse_proxy`
 * `drucker:web`
 * `drucker:db`
+* `drucker:search`
 
 If any or all have been deleted, just run `drucker` again. It will check if (and which) images need to be built again and will start operations. Orchestration will then be run as usual and containers created as a result, if needed.
