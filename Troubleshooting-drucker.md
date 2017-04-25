@@ -1,5 +1,9 @@
 # Understanding error messages
 
+## Error response from daemon: Get https://registry-1.docker.io/v2/: dial tcp: lookup registry-1.docker.io on 127.0.1.1:53: read udp 127.0.0.1:45869->127.0.1.1:53: i/o timeout
+
+This usually happens when pulling a docker image from the Docker Hub. The error means the API is timing out due to a temporary network glitch. Try again in a bit.
+
 ## Cannot connect to the Docker daemon. Is the docker daemon running on this host?
 
 This error means the docker service isn't started. On Linux, you can check the status by running
