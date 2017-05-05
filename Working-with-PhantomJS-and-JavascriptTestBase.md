@@ -4,21 +4,23 @@ Starting with Drupal 8, we have `JavascriptTestBase` tests you can run with a wo
 
 ## How to start the PhantomJS server?
 
+Prerequisite: your docroot must have been configured to allow composer dev dependencies. This needs you to run `composer install --dev` from within the docroot or to run `drucker --dev` which will take care of this for you.
+
 Follow this step-by-step:
 
 * Open a new terminal window
-* Navigate to `/var/www/html/drucker`
+* Navigate to `/var/www/html/drucker/docroot`
 * Run the below command to start the server
 
 ```
-$ phantomjs --ssl-protocol=any --ignore-ssl-errors=true ./vendor/jcalderonzumba/gastonjs/src/Client/main.js 8510 1024 768 2>&1 >> /dev/null &`
+$ phantomjs --ssl-protocol=any --ignore-ssl-errors=true ./vendor/jcalderonzumba/gastonjs/src/Client/main.js 8510 1024 768 2>&1 >> /dev/null &
 ```
 
 If the command worked correctly, the only output you'd get is `[1] <process_id>` where `<process_id>` is your process id, e.g. `22207`.
 
 ## How to run JavascriptTestBase tests?
 
-`drucker` creates the `sites/simpletest` directory and sets up `core/phpunit.xml` automatically so that you don't have to worry about it. This means you can directly try and run a `JavascriptTestBase` test from within the `/var/www/html/drucker` docroot and it should just work.
+`drucker` creates the `sites/simpletest` directory and sets up `core/phpunit.xml` automatically so that you don't have to worry about it. This means you can directly try and run a `JavascriptTestBase` test from within the `/var/www/html/drucker/docroot` docroot and it should just work.
 
 ```
 $ sudo -u www-data ./vendor/bin/phpunit -c core core/modules/toolbar/tests/src/FunctionalJavascript/ToolbarIntegrationTest.php
