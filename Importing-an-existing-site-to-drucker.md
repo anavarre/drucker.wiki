@@ -1,14 +1,18 @@
-`drucker` allows you to run the `app:import [site,...]` command to import an existing Drupal 8 site. It works well if you follow the below process.
+_drucker_ allows you to run the `app:import` command to import an existing Drupal 8 site.
 
-## Decide which sitename you wish to use
+## Pick an arbitrary site name to run the import
 
-You need to come up with a sitename to run the import. It can be any string, but keep in mind the command you need to run should be similar to:
+Before you can successfully run the import, you'll have to come up with the **same arbitrary site name for your database dump and codebase**.
 
-```
-$ drucker app:import [sitename]
-```
+### Rename and place your database dump
 
-This means `[sitename]` is an arbitrary string and `drucker` will try to import your site and create a new docroot and database with this string. But in order to achieve that, you need to first rename your database and codebase with that arbitrary string. E.g.
+Rename your database dump to `[sitename].sql[.gz]`, where `[sitename]` is the arbitrary site name you'd like to go with. Importing both `.sql` or `.sql.gz` files works equally well. Then, place it under `/var/www/html/import` (or the custom path to your local database directory. See below.)
+
+### Rename and place your codebase
+
+Rename your codebase to `[sitename]`, where `[sitename]` is the arbitrary site name you'd like to go with. Then, place it under `/var/www/html/import` (or the custom path to your local sites directory. See below.)
+
+Your database dump and codebase should thus look something like:
 
 ```
 /var/www/html/import
@@ -16,18 +20,14 @@ This means `[sitename]` is an arbitrary string and `drucker` will try to import 
 |--> mysite (your codebase and files)         
 ```
 
+## Run the import
+
+```
+$ drucker app:import [sitename]
+```
+
+Import operations are really simple. Your database dump will be automatically imported, your codebase and files placed in the file system so that Apache can serve pages, and you'll get a new Apache vHost created such as your site is available at the `http(s)://[sitename].local` URL.
+
 ## Reminder about the local path
 
-When you run `drucker` for the first time, it'll prompt you with a local path to store sites. By default, this path is `/var/www/html` - You might have noticed there's an `import` directory under `/var/www/html`. This is what we need to import sites. E.g. with:
-
-```
-$ drucker app:import mysite
-```
-
-## Add your database
-
-To make sure your database is going to be importable, rename your database dump with the form `[sitename].sql[.gz]`. Then, place it under `/var/www/html/import` (or the path to your local sites directory)
-
-## Add your codebase and files
-
-Rename your codebase to the arbitrary sitename you've decided to go with above. Then, place it under `/var/www/html/import` (or the path to your local sites directory)
+When you run `drucker` for the first time, it'll prompt you with a local path to store sites. By default, this path is `/var/www/html`.
