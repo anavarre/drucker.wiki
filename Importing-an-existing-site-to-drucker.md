@@ -1,4 +1,4 @@
-_drucker_ allows you to run the `app:import` command to import an existing Drupal 8 site.
+_drucker_ allows you to run the `--import` command to import an existing Drupal 8 site.
 
 ## Pick an arbitrary site name to run the import
 
@@ -23,7 +23,7 @@ Your database dump and codebase should thus look something like:
 ## Run the import
 
 ```
-$ drucker app:import [sitename]
+$ drucker --import [sitename]
 ```
 
 Import operations are really simple. Your database dump will be automatically imported, your codebase and files placed in the file system so that Apache can serve pages, and you'll get a new Apache vHost created such as your site is available at the `http(s)://[sitename].local` URL.
