@@ -14,8 +14,6 @@ Make sure you don't have an outdated SSH host entry in your `.ssh/known_hosts` f
 ```
 $ ssh-keygen -f "/path/to/.ssh/known_hosts" -R <IP_ADDRESS>
 ```
-
-
 ## Cannot connect to the Docker daemon. Is the docker daemon running on this host?
 
 This error means the docker service isn't started. On Linux, you can check the status by running
@@ -48,6 +46,21 @@ Alternatively, if that didn't help, you might have to restart the container you'
 ```
 $ docker restart drucker_web
 drucker_web
+```
+
+## ModuleNotFoundError: No module named 'colorful'
+
+```
+$ drucker
+Traceback (most recent call last):
+File "/home/anavarre/Sites/git/drucker/drucker", line 5, in <module>
+import colorful
+ModuleNotFoundError: No module named 'colorful'
+```
+This error means the `colorful` Python module isn't available. To install it, run:
+
+```
+$ /usr/local/bin/python3 -m pip install -U colorful --user
 ```
 
 # Troubleshooting images and containers
